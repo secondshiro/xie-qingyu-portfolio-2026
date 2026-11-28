@@ -194,6 +194,12 @@ GIS 案例依次呈现整幢矩阵、总图入口和测绘核对，每节用深�
 
 行业参照保留章节标题和导语，三类产品的依据放入原生 `details` 与 `summary`。普通访问默认收起，`#strategy` 深链与目录点击自动展开；无 JavaScript 时仍可手动展开。控件复用全站焦点样式，展开不增加动画。
 
+### Edgecase Planner 案例证据
+
+批量下载、飞行评审、投诉表单和巡查计划各有一处深墨色「设计取舍」区块，桌面双栏，45rem 以下改为单栏。航线与投诉页截图使用透明底媒体框。
+
+巡查计划架构图使用站内 HTML 示意。每个画面保留顶部页签，说明参考系统与本案按什么组织任务与视图。55rem 以下将两组画面纵向排列，手机日历保留有任务的日期与状态。素材与事实范围见 [Edgecase Planner 案例维护](docs/briefs/edgecase-planner.md)。
+
 ### 首页唱机与封套
 
 首页独立加载 `src/styles/home-turntable.css` 与 `src/scripts/turntable.js`；复古唱机由 `src/components/RetroTurntable.astro`、`src/lib/retro-turntable.ts` 和 `src/styles/retro-turntable.css` 维护。1400px 及以上唱机操作外框为 640×320px，较窄桌面为 560×280px，物件以统一轻透视呈现。1200px 起，唱机位于首页介绍右侧并垂直居中，开盖角度收至 25° 以避开页眉。下方封套架占整行，576px 以上六张横排，封面最大约 151px。576px 及以下保持两列（每列最大 140px），封面宽为列宽的 84%。提示下方留 44px。作品介绍与封套在宽屏间隔 40px，1200px 以下间隔 48px。案例从封套进入。

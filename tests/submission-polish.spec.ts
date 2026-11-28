@@ -77,7 +77,7 @@ test('五页公开成稿与品牌图片复核', async ({ page }) => {
     await page.goto(path);
     if (name === 'real-estate-gis') await page.locator('#strategy summary').click();
     const text = await page.locator('body').innerText();
-    expect(text.replace(/https?:\/\//g, '')).not.toMatch(/[：:—–]/);
+    expect(text.replace(/https?:\/\//g, '').replace(/\b\d{1,2}:\d{2}\b/g, '')).not.toMatch(/[：:—–]/);
     expect(text).not.toMatch(/不是.{0,30}而是|并非.{0,30}而是|不在于.{0,30}而在于|与其说.{0,30}不如说|看似.{0,30}实则/);
   }
   for (const width of [1024, 375]) {

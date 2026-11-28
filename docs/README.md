@@ -11,6 +11,7 @@
 | 修改首页或案例配乐 | [随行唱片](guides/case-music.md) |
 | 新增案例入口或修改转场 | [统一页面转场](guides/page-transitions.md) |
 | 修改 GIS 证据、内嵌原型和独立入口 | [GIS 素材索引](guides/gis-media-index.md) · [任务原型交接](briefs/gis-prototype-2026-10-16/REVIEW.md) |
+| 维护 Edgecase Planner 的证据、架构图与评审边界 | [案例维护](briefs/edgecase-planner.md) |
 | 维护执行网案例材料 | [作品证据简报](projects/execution-query/portfolio-evidence-brief.md) · [执行网资料索引](projects/execution-query/README.md) |
 | 维护公共简历 | [离线排版脚本](../tools/build-resume.py) |
 | 查证某个版本的交付范围 | [当前状态](../TASK_STATUS.md) · [历次记录](history/) |

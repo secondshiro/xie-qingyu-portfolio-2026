@@ -241,13 +241,13 @@ for (const section of ['building', 'map']) {
 
 test('Arco 独立评审展示操作结果并链接原页面', async ({ page }) => {
   await page.goto('/work/edgecase-planner/#arco');
-  await expect(page.locator('#arco .arco-trace li')).toHaveCount(3);
+  await expect(page.locator('#arco li')).toHaveCount(3);
   await expect(page.locator('#arco').getByRole('link', { name: '打开官方演示 ↗' })).toHaveAttribute('href', 'https://react-pro.arco.design/form/step');
   await expect(page.locator('#arco')).toContainText('链接填入 not-a-url');
   await expect(page.locator('[data-demo="context"], video')).toHaveCount(0);
   for (const width of [1129, 390]) {
     await page.setViewportSize({ width, height: 900 });
-    await expect(page.locator('#arco .arco-trace ol')).toHaveCSS('gap', '32px');
+    await expect(page.locator('#arco ol')).toHaveCSS('gap', '32px');
     await page.locator('#arco').screenshot({path: `/private/tmp/edgecase-arco-${width}.png`});
   }
 });
@@ -271,9 +271,21 @@ test('AI 评审案例按经验、方法和验证连续展开', async ({ page }) 
     sections.map((section) => section.id),
   );
   expect(ids).toEqual([
-    'origin', 'direction', 'method', 'flight', 'evolution', 'arco', 'boundary',
+    'origin', 'cases', 'calendar', 'verify',
   ]);
   await expect(page.getByRole('link', { name: '↑ 返回开头，继续阅读' })).toHaveCount(0);
+  for (const id of ['direction', 'method', 'flight', 'evolution', 'arco', 'boundary']) {
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+  }
+});
+
+test('巡查架构图在窄屏保留有任务的日期与状态', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto('/work/edgecase-planner/#calendar');
+  const comparison = page.locator('#calendar .arch-compare');
+  await expect(comparison.locator('.arch-event.is-ok')).toBeVisible();
+  await expect(comparison.locator('.arch-cal-cells .is-ok')).toBeVisible();
+  await expect(comparison.locator('.arch-cal-cells .is-fail')).toBeVisible();
 });
 
 
@@ -282,7 +294,7 @@ test('新增案例模块的间距与布局实际生效', async ({ page }) => {
   await expect(page.locator('#method [data-demo="selection"]')).toHaveCount(0);
   for (const width of [1129, 390]) {
     await page.setViewportSize({width, height: 900});
-    const example = page.locator('#evolution .method-example');
+    const example = page.locator('#evolution.method-example');
     await expect(example).toHaveCSS('display', 'grid');
     await expect(example).toHaveCSS('row-gap', width === 390 ? '24px' : '48px');
     await expect(page.locator('#evolution .example-copy')).toHaveCSS('row-gap', '16px');
