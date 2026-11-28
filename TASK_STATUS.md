@@ -2,6 +2,10 @@
 
 公开文案、简历版本和线上行为以[正式网址](https://xie-qingyu-portfolio-2026.pages.dev/)的实际响应为准。仓库通过独立副本交付，原工作区可能保留未提交的修改。发布核对同时查 `origin/main` 和线上资源，仓库内没有可复现的 Cloudflare Pages 部署配置。
 
+## 2026-11-28 粤见案例更新
+
+- 扫码上手原型与录像前置，正文收为四节。结构、视觉和动效采用分组展示，桌面截图三列、动效录像四列。现有媒体、入口与核对方式见 [粤见案例维护](docs/guides/yuejian-case.md)。
+
 ## 2026-11-28 Edgecase Planner 更新
 
 - 正文依次展示批量下载、设计前后检查、巡查计划视图取舍及实证与边界。新增巡查计划日历与列表的架构对照。素材、旧章节链接和事实核对见 [Edgecase Planner 案例维护](docs/briefs/edgecase-planner.md)。

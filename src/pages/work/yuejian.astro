@@ -12,20 +12,16 @@ const H = 1688;
 
 const facts = [
   { label: '角色', value: '信息架构、界面视觉与交互动效设计，独立完成' },
-  { label: '输入', value: '广府非遗主题；展馆浏览、工坊预约与作品留存场景' },
-  { label: '贡献', value: '四个底部栏目、八类页面布局、纸张动效与视觉规范' },
-  { label: '输出', value: '十一屏可操作原型、五段演示录像、两页视觉规范' },
-  { label: '阶段', value: '高保真原型完成；未上线，无业务数据' },
+  { label: '场景', value: '展馆现场扫码、工坊预约与手作留存' },
+  { label: '交付', value: '十一屏高保真可操作原型、五段动效录像、两页视觉规范' },
+  { label: '阶段', value: '概念原型已完成，尚未上线' },
 ];
 
 const tocSections = [
-  { id: 'result', label: '00 / 先看结果' },
-  { id: 'origin', label: '01 / 项目源头' },
-  { id: 'play', label: '02 / 先玩一把' },
-  { id: 'structure', label: '03 / 产品结构' },
-  { id: 'language', label: '04 / 视觉语言' },
-  { id: 'motion', label: '05 / 交互动效' },
-  { id: 'boundary', label: '06 / 边界与下一步' },
+  { id: 'play', label: '00 / 上手原型与体验路径' },
+  { id: 'origin', label: '01 / 范围与设计取舍' },
+  { id: 'craft', label: '02 / 结构、视觉与动效' },
+  { id: 'boundary', label: '03 / 交付与验证' },
 ];
 ---
 
@@ -34,85 +30,25 @@ const tocSections = [
   description="围绕展馆浏览、工坊预约与手作留存设计的微信小程序概念原型，展示十一屏界面、纸张交互动效与视觉规范。"
   current="work"
 >
-  <main class="case-page" id="main" tabindex="-1">
+  <main class="case-page yuejian-demo" id="main" tabindex="-1">
     <CaseHero
       eyebrow="概念产品 · 移动端 C 端体验"
       title="粤见 · 广府非遗体验小程序"
       facts={facts}
     >
-      <Fragment slot="summary"><strong>粤见</strong>是面向消费者的广府非遗体验小程序概念设计。我把<strong>看展品、约工坊和收手作</strong>连成一条体验路径，完成十一屏高保真原型，重点设计移动端信息层级、纸墨视觉与纸张动效。</Fragment>
+      <Fragment slot="summary"><strong>粤见</strong>是面向展馆观众的广府非遗体验小程序概念设计。我把<strong>看器物、约工坊和收手作</strong>连成一条体验路径，完成十一屏高保真可操作原型和纸张交互动效。</Fragment>
     </CaseHero>
-
-    <div class="site-container case-cover">
-      <MediaStage
-        src={`${media}/screens/overview.png`}
-        alt="粤见十一屏界面总览，按首页、展厅、器物、人物、工坊、课程、凭证和个人内容排列"
-        caption="十一屏涵盖首页、展厅、工坊、我的，以及器物、人物、课程与作品详情。底部栏目只在四个主页面出现。界面照片为生成示意图，人物经历、引语与课程信息用于概念演示。"
-        kind="proposal"
-        label="界面总览"
-        width={3424}
-        height={4278}
-        priority
-      />
-    </div>
 
     <CaseToc title="粤见 · 广府非遗体验小程序" sections={tocSections} />
 
     <CaseSection
-      id="result"
-      label="00 / 先看结果"
-      title="十一屏走完「看、约、收」一条线"
-      intro="十一屏原型围绕展馆与工坊的一次体验组织，从认识器物和匠人，到决定是否预约，再到留存作品。"
+      id="play"
+      label="00 / 上手原型与体验路径"
+      title="从现场扫码绣出第一针开始"
       tone="stone"
     >
-      <div class="evidence-key" data-columns="3" aria-label="三步体验导览">
-        <div><b>看</b><p>查看器物细节，沿着详情认识背后的匠人。</p></div>
-        <div><b>约</b><p>先看清时间、余位和费用，再预约并留下入场凭证。</p></div>
-        <div><b>收</b><p>扫码小游戏和工坊手作都收进「手泽」册，并注明来源。</p></div>
-      </div>
-    </CaseSection>
+      <Fragment slot="intro">原型模拟展馆现场扫码。沿亮起的虚线<strong>拖针绣出八针</strong>，余下四针由师傅收尾。点「收下」把小花存入「我的手泽」，也可以在绣制时点「先随便看看」直接进入首页。</Fragment>
 
-    <CaseSection
-      id="origin"
-      label="01 / 项目源头"
-      title="先定载体，再把一条体验线做深"
-      intro="概念设计以现场看展和预约工坊为前提，范围收在一次体验里，从内容浏览一直到预约、留存作品。"
-    >
-      <div class="case-blocks">
-        <div class="case-copy">
-          <p>微信小程序让观众现场扫码即可开始。页面采用竖屏，图片、课程信息和底部操作按手机单手浏览安排。</p>
-        </div>
-
-        <section class="case-block case-block--compare" aria-labelledby="origin-compare">
-          <h3 id="origin-compare">同类参照与设计取舍</h3>
-          <p><strong>原型完成后，我补充对照广东省非遗馆官网</strong>，查看场馆服务入口与预约信息怎样组织。</p>
-          <div class="evidence-key" data-columns="2">
-            <div><b>广东省非物质文化遗产馆</b><p>综合场馆要服务查资料、看展和参加活动等不同需求，因此官网把展览、活动、名录与数字资源平行展开。活动列表已提供时间、地点、报名及余票信息。</p></div>
-            <div><b>粤见的体验范围</b><p>粤见围绕一次工坊体验组织四个主栏目，示例课程按人预约，一次约一场。</p></div>
-          </div>
-          <div class="case-callout">
-            <p>器物详情引向匠人，人物页接到课程，预约凭证和作品留存也沿着这条路径安排。</p>
-          </div>
-          <p><a href="https://www.gdsfyg.cn/" target="_blank" rel="noopener noreferrer">广东省非物质文化遗产馆官网 ↗</a></p>
-        </section>
-
-        <section class="case-block" aria-labelledby="origin-tradeoff">
-          <h3 id="origin-tradeoff">落实到页面的三个选择</h3>
-          <div class="workspace-notes">
-            <div><b>从内容进入课程</b><p>器物详情先讲材质与工艺，末尾连接匠人，人物页再连接她的课。下一步入口紧贴正在看的内容。</p></div>
-            <div><b>决定前看全信息</b><p>时间、地点与余位是双方都需交代的预约信息。粤见把三步工序和含材料费用也放在课程页，说明要做什么、要花多久。</p></div>
-            <div><b>保留体验中的作品</b><p>扫码小游戏与课程手作收进「手泽」册，每件标明来源。作品详情保留图片和体验记录，并提供分享入口。</p></div>
-          </div>
-        </section>
-      </div>
-    </CaseSection>
-
-    <CaseSection
-      id="play"
-      label="02 / 先玩一把"
-      title="原型从第一针开始"
-    >
-      <Fragment slot="intro">原型模拟展馆扫码。沿亮起的虚线<strong>拖针绣出八针</strong>，余下四针由师傅收尾。点「收下」把小花存入「我的手泽」，也可以在绣制时点「先随便看看」直接进入首页。</Fragment>
       <div class="portrait-grid">
         <div class="proto-embed">
           <div class="proto-embed__viewport">
@@ -120,15 +56,41 @@ const tocSections = [
           </div>
           <a class="proto-embed__link" href="/projects/yuejian/prototype/p0.html" target="_blank" rel="noopener noreferrer">在新窗口打开原型 ↗</a>
         </div>
-        <MediaStage src={`${media}/motion/p0-intro.mp4`} poster={`${media}/motion/p0-intro-poster.jpg`} alt="扫码小游戏全程录像，完成小花后收进我的手泽" caption="从拖针到收下，先完成一份数字纪念，再进入「我的手泽」。" kind="proposal" label="上手录像" video width={390} height={844} />
+        <MediaStage
+          src={`${media}/motion/p0-intro.mp4`}
+          poster={`${media}/motion/p0-intro-poster.jpg`}
+          alt="扫码小游戏全程录像，完成小花后收进我的手泽"
+          caption="从拖针到收下，小花存入「我的手泽」。"
+          kind="proposal"
+          label="上手录像"
+          video
+          width={390}
+          height={844}
+        />
       </div>
+
+      <div class="evidence-key yuejian-anchor" id="result" data-columns="3" aria-label="三步体验路径">
+        <div><b>看 · 器物引出匠人</b><p>从器物详情进入匠人档案。</p></div>
+        <div><b>约 · 决定前看全信息</b><p>在课程页看工序、时间、余位和含材料费用，预约后获得凭证。</p></div>
+        <div><b>收 · 纪念与手作同册</b><p>扫码小游戏纪念与线下工坊成品都收进「手泽」册，并用来源区分。</p></div>
+      </div>
+
+      <MediaStage
+        class="yuejian-overview"
+        src={`${media}/screens/overview.png`}
+        alt="粤见十一屏界面总览，按首页、展厅、器物、人物、工坊、课程、凭证和个人内容排列"
+        caption="十一屏总览包含四个主栏目和各级详情。界面照片为生成示意图，人物和课程信息用于概念演示。"
+        kind="proposal"
+        label="十一屏总览"
+        width={3424}
+        height={4278}
+      />
+
       <script>
         const frame = document.querySelector<HTMLIFrameElement>('[data-yuejian-frame]');
         if (frame && matchMedia('(prefers-reduced-motion: reduce)').matches) {
           frame.src += (frame.src.includes('?') ? '&' : '?') + 'm=off';
         }
-        /* iframe 内容一律按真机 390×844 布局，父页面按容器宽等比缩放——
-           避免 340px 视口下 p0 按钮折行、v5 舞台溢出等响应式重排问题 */
         const vp = frame ? frame.closest('.proto-embed__viewport') : null;
         if (frame && vp) {
           const fit = () => {
@@ -144,85 +106,118 @@ const tocSections = [
     </CaseSection>
 
     <CaseSection
-      id="structure"
-      label="03 / 产品结构"
-      title="四个主栏目，详情按任务展开"
-      intro="首页引入内容，展厅承接浏览，工坊负责预约，我的汇集凭证和作品。进入详情后收起底部导航，为当前内容留出空间。"
+      id="origin"
+      label="01 / 范围与设计取舍"
+      title="围绕一次展馆体验安排内容"
     >
-      <div class="case-copy">
-        <p><strong>十一屏沿用八类基础布局</strong>。器物详情按图片、材质出处、工艺和匠人入口展开。课程、凭证和作品各自保留一致的信息顺序，便于跨页查找。</p>
-        <p>首页用整幅照片展示器物，点击即可看详情。题名、材质和四枚展品切换圆点叠在照片下方，压暗的底色让文字在浅色器物前也能看清。</p>
-        <p>作品为空时，保留去工坊的入口。预约成功后，场次、地点和席位集中在凭证上，可从「我的课」再次查看。</p>
+      <Fragment slot="intro">原型完成后，我补充查看了综合场馆怎样组织展览、活动和预约信息。<a href="https://www.gdsfyg.cn/" target="_blank" rel="noopener noreferrer">广东省非物质文化遗产馆官网 ↗</a></Fragment>
+
+      <div class="evidence-key yuejian-anchor" id="origin-compare" data-columns="2" aria-label="综合官网与粤见的体验范围">
+        <div>
+          <b>广东省非物质文化遗产馆官网</b>
+          <p>展览、活动、非遗名录和数字资源各有入口。活动列表提供时间、地点与余票。</p>
+        </div>
+        <div>
+          <b>粤见（现场单次体验）</b>
+          <p>面向现场扫码的观众，四个主栏目围绕看展品、约一堂课和留存作品组织。</p>
+        </div>
       </div>
-      <div class="portrait-grid">
-        <MediaStage src={`${media}/screens/p1.png`} alt="首页，器物图片满幅展示，题名下有四枚展品切换圆点，底部为四个栏目" caption="首页。点图片进入器物详情，题名下的四枚圆点切换展品。" kind="proposal" width={W} height={H} />
-        <MediaStage src={`${media}/screens/p2.png`} alt="展厅，七件展品横向排列，页头有全部与收藏切换" caption="展厅。七件展品横向陈列，页头可切换到收藏。" kind="proposal" width={W} height={H} />
-        <MediaStage src={`${media}/screens/p5.png`} alt="工坊，主推课程卡片与其他场次列表" caption="工坊。主推课程用大图卡片，其他场次用列表展示时间与余位。" kind="proposal" width={W} height={H} />
+
+      <div class="tradeoff-note yuejian-anchor" id="origin-tradeoff">
+        <div class="tradeoff-note__meta">
+          <span class="tradeoff-note__tag">设计取舍</span>
+          <h3>在详情末尾接上下一步</h3>
+        </div>
+        <p>器物页承接观众看展时对工艺和制作者的兴趣。我把<strong>下一步入口放在详情末尾</strong>。器物页讲完材质和工艺后引向匠人，人物页介绍针法后接到她的课程。</p>
       </div>
-      <div class="portrait-grid">
-        <MediaStage src={`${media}/screens/p8.png`} alt="我的，个人名片、作品卡与课程入口" caption="我的。先看到自己的作品，再找到课程、作品册与收藏入口。" kind="proposal" width={W} height={H} />
-        <MediaStage src={`${media}/screens/p8-empty.png`} alt="我的页面空态，展示去工坊的入口" caption="还没有作品时，保留去工坊的入口。" kind="proposal" label="空态设计" width={W} height={H} />
-        <MediaStage src={`${media}/screens/p9.png`} alt="我的课列表，待上课在前，已核销在后" caption="我的课。待上课的预约排在前面，已结束的课程保留在下方。" kind="proposal" label="延展页面" width={W} height={H} />
-      </div>
-      <div class="portrait-grid">
-        <MediaStage src={`${media}/screens/p7.png`} alt="预约凭证，包含场次、地点、席位和入场码" caption="预约凭证。场次、地点、席位与入场码放在一张票上，方便到场时查找。" kind="proposal" width={W} height={H} />
-        <MediaStage src={`${media}/screens/p10.png`} alt="我的手泽，扫码数字纪念与课程手作两张卡片" caption="我的手泽。扫码小游戏的数字纪念与课程手作一起留存，每件注明来源。" kind="proposal" label="延展页面" width={W} height={H} />
-        <MediaStage src={`${media}/screens/p11.png`} alt="广绣小花的作品详情与扫码体验记录" caption="作品详情。右上角可以分享这件作品。读完体验记录，底部的「看看原作」和「认识做它的人」分别通往器物和匠人。" kind="proposal" label="延展页面" width={W} height={H} />
+
+      <div class="tradeoff-note">
+        <div class="tradeoff-note__meta">
+          <span class="tradeoff-note__tag">设计取舍</span>
+          <h3>预约前摊开工序，手泽册标明来源</h3>
+        </div>
+        <p>课程页将<strong>三步工序和含材料费用</strong>放在预约入口前，观众可以先看要做什么、需要多久。「手泽」册同时收录扫码获得的数字小花和工坊手作，每件作品标明来源。</p>
       </div>
     </CaseSection>
 
     <CaseSection
-      id="language"
-      label="04 / 视觉语言"
-      title="用纸白、墨黑、朱红与灰绿建立层次"
+      id="craft"
+      label="02 / 结构、视觉与动效"
+      title="主干导航、两套排版尺度与纸张反馈"
+      tone="stone"
     >
-      <Fragment slot="intro"><strong>纸白</strong>作底，<strong>墨黑</strong>用于正文，<strong>朱红</strong>用于印章与主要操作，<strong>灰绿</strong>用于题名和人名。四组主色把注意力留给器物和人物照片。</Fragment>
-      <div class="portrait-grid">
-        <MediaStage src={`${media}/screens/p3.png`} alt="器物详情，图片下方展示题名、材质、尺寸与出处，题名后跟印章" caption="器物详情。材质、尺寸与出处集中成组，正文分段展开，题名末尾保留一枚印章。" kind="proposal" width={W} height={H} />
-        <MediaStage src={`${media}/screens/p4.png`} alt="人物档案，梁玉屏的照片、引语、经历与针法，下方连接课程" caption="人物档案。照片与引语引入匠人，经历和针法接在下方，底部承接她的课程。" kind="proposal" width={W} height={H} />
-        <MediaStage src={`${media}/screens/p6.png`} alt="课程详情，场次与费用信息、三步工序和底部预约入口" caption="课程详情。先看场次、费用和余位，再看三步工序；预约入口固定在底部。" kind="proposal" width={W} height={H} />
-      </div>
-      <div class="case-copy">
-        <p>器物和人物页拉开图文间距，题名用明朝体，正文用宋体。课程页集中排时间、费用和余位，信息标签用黑体，便于快速决定是否预约。</p>
-        <p>原型中，预约按钮在模拟支付前保留描边，确认后填实并显示「已支付」，回应操作已完成。</p>
-      </div>
-      <MediaStage src={`${media}/spec/ds-tokens.png`} alt="粤见设计规范第一页，色彩、字体层级与动效节奏" caption="视觉规范。统一色彩与字体层级，并记录各类动效的起落节奏。" kind="proposal" label="设计规范" width={2160} height={1766} />
-      <MediaStage src={`${media}/spec/ds-pages.png`} alt="粤见设计规范第二页，八类页面布局与导航、印章、操作条示例" caption="页面与组件规范。说明内容顺序、导航位置、印章用法和预约按钮的状态。" kind="proposal" label="设计规范" width={2160} height={1806} />
-    </CaseSection>
+      <Fragment slot="intro">十一屏沿用八类基础布局。四个主栏目负责导航，器物与人物页供阅读，课程页供决定是否预约，动效交代切换和操作结果。</Fragment>
 
-    <CaseSection
-      id="motion"
-      label="05 / 交互动效"
-      title="让翻阅有纸感，让切换有来处"
-      intro="器物页像展卷，课单像翻纸，凭证像落票撕边。纸张动作贯穿内容与预约，针线动作留给粤绣小游戏。"
-      tone="panel"
-    >
-      <div class="case-copy">
-        <p>图片先落稳，文字稍后跟上，印章最后轻压收尾。三个动作错开，观众可以先认出画面，再读内容。</p>
+      <div class="yuejian-group yuejian-anchor" id="structure">
+        <div class="yuejian-group__head">
+          <span class="yuejian-group__kicker">其一 · 结构与状态闭环</span>
+          <h3>主栏负责进入，详情收起底栏、补全空态与凭证</h3>
+          <p>进入详情后<strong>收起底部四个栏目</strong>，为图文和当前操作留出空间。「我的」在无作品时提供去工坊的入口。预约后的入场码、地点和席位集中在同一张凭证。</p>
+        </div>
+        <div class="portrait-grid">
+          <MediaStage src={`${media}/screens/p1.png`} alt="首页，器物图片满幅展示，题名下有四枚展品切换圆点，底部为四个栏目" caption="首页：满幅器物配合底部压暗渐变，确保浅色器物前题名依然可读。" kind="proposal" width={W} height={H} />
+          <MediaStage src={`${media}/screens/p2.png`} alt="展厅，七件展品横向排列，页头有全部与收藏切换" caption="展厅：七件展品横向陈列，页头「全部 / 收藏」切换不打断浏览。" kind="proposal" width={W} height={H} />
+          <MediaStage src={`${media}/screens/p5.png`} alt="工坊，主推课程卡片与其他场次列表" caption="工坊：主推课程用大图卡突出，其余场次用紧凑列表交代时间与余位。" kind="proposal" width={W} height={H} />
+        </div>
+        <div class="portrait-grid">
+          <MediaStage src={`${media}/screens/p8.png`} alt="我的，个人名片、作品卡与课程入口" caption="我的：作品优先展示，其次才是课程、作品册与收藏入口。" kind="proposal" width={W} height={H} />
+          <MediaStage src={`${media}/screens/p8-empty.png`} alt="我的页面空态，展示去工坊的入口" caption="空态设计：尚未留存作品时直接引导去工坊，不让新用户停在空页面。" kind="proposal" label="空态设计" width={W} height={H} />
+          <MediaStage src={`${media}/screens/p9.png`} alt="我的课列表，待上课在前，已核销在后" caption="我的课：待上课的预约置顶，已核销场次后移保留记录。" kind="proposal" label="延展页面" width={W} height={H} />
+        </div>
+        <div class="portrait-grid">
+          <MediaStage src={`${media}/screens/p7.png`} alt="预约凭证，包含场次、地点、席位和入场码" caption="预约凭证：把场次、地点、席位与入场码收到同一张票面，方便现场核销。" kind="proposal" width={W} height={H} />
+          <MediaStage src={`${media}/screens/p10.png`} alt="我的手泽，扫码数字纪念与课程手作两张卡片" caption="我的手泽：数字纪念与工坊手作并列留存，每件卡片明确标注来源。" kind="proposal" label="延展页面" width={W} height={H} />
+          <MediaStage src={`${media}/screens/p11.png`} alt="广绣小花的作品详情与扫码体验记录" caption="作品详情：读完体验记录后，底部「看看原作 / 认识做它的人」接回主线。" kind="proposal" label="延展页面" width={W} height={H} />
+        </div>
       </div>
-      <div class="portrait-grid portrait-grid--pair">
-        <MediaStage src={`${media}/motion/p3-unroll.mp4`} poster={`${media}/motion/p3-unroll-poster.jpg`} alt="器物详情展开录像，纸边先落，图片与正文随后展开" caption="展开器物。纸边先落下，图片和正文随后展开，视线自然进入内容。" kind="proposal" label="动效录像" video width={390} height={844} />
-        <MediaStage src={`${media}/motion/p6-flip.mp4`} poster={`${media}/motion/p6-flip-poster.jpg`} alt="课程详情翻页录像，课单翻开后展示三步工序" caption="翻开课单。先看到纸面翻开，再读到三步工序。" kind="proposal" label="动效录像" video width={390} height={844} />
-        <MediaStage src={`${media}/motion/p7-tear.mp4`} poster={`${media}/motion/p7-tear-poster.jpg`} alt="凭证动效录像，票卡落下、骑缝断开后盖印" caption="收下凭证。票卡落下、骑缝断开，最后盖印，回应预约完成。" kind="proposal" label="动效录像" video width={390} height={844} />
-        <MediaStage src={`${media}/motion/p56-handoff.mp4`} poster={`${media}/motion/p56-handoff-poster.jpg`} alt="从工坊进入课程详情的录像，同一张图片放大成为题图，文字在新位置出现" caption="从工坊进入课程。同一张图片放大成为详情题图，让人看清刚才点开的课程；文字在新位置出现。" kind="proposal" label="动效录像" video width={390} height={844} />
+
+      <div class="yuejian-group yuejian-anchor" id="language">
+        <div class="yuejian-group__head">
+          <span class="yuejian-group__kicker">其二 · 排版尺度与视觉规范</span>
+          <h3>阅读页拉开留白用宋体，预约页收紧标签用黑体</h3>
+          <p>全站用<strong>纸白</strong>托底、<strong>墨黑</strong>写正文、<strong>朱红</strong>落印章与主操作、<strong>灰绿</strong>标器物题名与人名。器物与人物档案需要静心读，用明朝/宋体配大留白；课程页要快速比对时间、费用和余位，改用黑体信息标签与固定底栏，模拟支付确认后，预约按钮从描边变成实底并显示「已支付」。</p>
+        </div>
+        <div class="portrait-grid">
+          <MediaStage src={`${media}/screens/p3.png`} alt="器物详情，图片下方展示题名、材质、尺寸与出处，题名后跟印章" caption="阅读型 · 器物详情：材质、尺寸与出处成组，题名末尾落一枚朱红印章。" kind="proposal" width={W} height={H} />
+          <MediaStage src={`${media}/screens/p4.png`} alt="人物档案，梁玉屏的照片、引语、经历与针法，下方连接课程" caption="阅读型 · 人物档案：引语、经历与针法分段展开，底部承接她的工坊课。" kind="proposal" width={W} height={H} />
+          <MediaStage src={`${media}/screens/p6.png`} alt="课程详情，场次与费用信息、三步工序和底部预约入口" caption="决策型 · 课程详情：先看时间、费用与余位，再看三步工序，底栏固定预约。" kind="proposal" width={W} height={H} />
+        </div>
+        <div class="yuejian-specs">
+          <MediaStage src={`${media}/spec/ds-tokens.png`} alt="粤见设计规范第一页，色彩、字体层级与动效节奏" caption="视觉规范（一）：色彩、字体层级与纸张动效节奏。" kind="proposal" label="设计规范" width={2160} height={1766} />
+          <MediaStage src={`${media}/spec/ds-pages.png`} alt="粤见设计规范第二页，八类页面布局与导航、印章、操作条示例" caption="视觉规范（二）：八类页面布局结构、印章位置与预约按钮状态。" kind="proposal" label="设计规范" width={2160} height={1806} />
+        </div>
+      </div>
+
+      <div class="yuejian-group yuejian-anchor" id="motion">
+        <div class="yuejian-group__head">
+          <span class="yuejian-group__kicker">其三 · 纸张交互动效</span>
+          <h3>用物理动作交代“页面从哪里来、操作有没有生效”</h3>
+          <p>展卷时图片先落稳，文字与印章错开入场，<strong>让观众先认物再读字</strong>。进入课程时，同一张封面图放大成为详情题图，交代切换的来处。收凭证时用<strong>落票、撕开骑缝和盖印</strong>表示原型中的预约完成。</p>
+        </div>
+        <div class="portrait-grid portrait-grid--pair">
+          <MediaStage src={`${media}/motion/p3-unroll.mp4`} poster={`${media}/motion/p3-unroll-poster.jpg`} alt="器物详情展开录像，纸边先落，图片与正文随后展开" caption="展卷 · 器物详情：纸边先落，图片与正文随后展开，错开阅读顺序。" kind="proposal" label="动效录像" video width={390} height={844} />
+          <MediaStage src={`${media}/motion/p6-flip.mp4`} poster={`${media}/motion/p6-flip-poster.jpg`} alt="课程详情翻页录像，课单翻开后展示三步工序" caption="翻纸 · 课程详情：课单翻开后展示三步工序。" kind="proposal" label="动效录像" video width={390} height={844} />
+          <MediaStage src={`${media}/motion/p7-tear.mp4`} poster={`${media}/motion/p7-tear-poster.jpg`} alt="凭证动效录像，票卡落下、骑缝断开后盖印" caption="落印 · 预约凭证：票卡落下，骑缝撕开后盖印，回应原型中的预约完成。" kind="proposal" label="动效录像" video width={390} height={844} />
+          <MediaStage src={`${media}/motion/p56-handoff.mp4`} poster={`${media}/motion/p56-handoff-poster.jpg`} alt="从工坊进入课程详情的录像，同一张图片放大成为题图，文字在新位置出现" caption="承接 · 工坊到课程：同一张图放大成为题图，让用户看清点开的对象。" kind="proposal" label="动效录像" video width={390} height={844} />
+        </div>
       </div>
     </CaseSection>
 
     <CaseSection
       id="boundary"
-      label="06 / 边界与下一步"
+      label="03 / 交付与验证"
       title="这一版的交付与后续完善"
-      intro="高保真概念原型已完成，尚未上线，无真实业务数据。"
+      intro="高保真概念原型已完成，尚未上线。"
     >
       <div class="value-grid">
-        <article class="value-card"><span>已交付</span><h3>十一屏界面与扫码小游戏</h3><p>十一屏可操作原型包含扫码小游戏，配有五段动效录像和两页视觉规范。</p></article>
-        <article class="value-card"><span>可继续</span><h3>同类内容保持一致</h3><p>课程、凭证与作品卡沿用各自的信息顺序，后续增加同类内容时可复用。</p></article>
-        <article class="value-card"><span>下一步</span><h3>带入真实工坊场景</h3><p>结合真实工坊的排期、预约和入场核销规则，检查课程字段和凭证信息是否够用。</p></article>
+        <article class="value-card"><span>已交付</span><h3>十一屏原型与动效规范</h3><p>包含现场扫码绣花小游戏、十一屏界面、五段交互录像与两页视觉规范。</p></article>
+        <article class="value-card"><span>可复用</span><h3>八类布局与状态闭环</h3><p>新增器物、匠人或课程时，可直接沿用既定信息顺序与空态/凭证逻辑。</p></article>
+        <article class="value-card"><span>待验证</span><h3>带入真实工坊排期规则</h3><p>结合真实场馆的排期、预约和入场核销规则，复核课程和凭证字段。</p></article>
       </div>
       <div class="case-copy">
         <ul class="case-points">
-          <li><strong>界面照片为生成示意图</strong>，人物经历、引语和课程信息用于概念演示。正式使用前需替换为经过授权的真实资料。</li>
-          <li><strong>原型演示预约流程</strong>，未接入真实支付。</li>
+          <li><strong>界面照片为生成示意图</strong>，人物经历、引语与课程信息用于概念演示，正式上线前需替换为授权资料。</li>
+          <li><strong>原型仅演示预约与状态切换</strong>，未接入真实微信支付与核销接口。</li>
         </ul>
       </div>
     </CaseSection>
@@ -235,3 +230,158 @@ const tocSections = [
     </section>
   </main>
 </SiteLayout>
+
+<style>
+  .yuejian-anchor {
+    scroll-margin-top: 3rem;
+  }
+
+  .yuejian-group {
+    display: grid;
+    gap: clamp(2.5rem, 4.5vw, 3.75rem);
+  }
+
+  .yuejian-group + .yuejian-group {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .yuejian-group__head {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 46rem;
+  }
+
+  .yuejian-group__kicker {
+    display: inline-flex;
+    width: max-content;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-control);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .yuejian-group__head h3 {
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: -0.0125em;
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+
+  .yuejian-group__head p {
+    color: var(--color-muted);
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .yuejian-group__head p strong {
+    color: var(--color-emphasis, var(--color-ink));
+    font-weight: 500;
+  }
+
+  .yuejian-group :global(.portrait-grid) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    justify-content: stretch;
+    gap: clamp(1.5rem, 2.5vw, 2.25rem);
+  }
+
+  .yuejian-group :global(.portrait-grid--pair) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .yuejian-specs {
+    display: grid;
+    gap: clamp(3rem, 5vw, 4.5rem);
+    margin-top: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  .yuejian-group__head strong {
+    color: var(--color-ink);
+    font-weight: 500;
+  }
+
+  .yuejian-demo :global(.yuejian-overview .media-stage__frame) {
+    max-width: 44rem;
+    background: transparent;
+  }
+
+  .tradeoff-note {
+    display: grid;
+    grid-template-columns: minmax(10rem, 13.5rem) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radius-media);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: var(--shadow-fold);
+  }
+
+  .tradeoff-note__meta {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .tradeoff-note__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #ff6b27;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .tradeoff-note__tag::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: #ff6b27;
+  }
+
+  .tradeoff-note__meta h3 {
+    color: var(--color-paper);
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+
+  .tradeoff-note p {
+    color: rgb(247 247 244 / 82%);
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+
+  .tradeoff-note strong {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  @media (max-width: 55rem) {
+    .yuejian-group :global(.portrait-grid),
+    .yuejian-group :global(.portrait-grid--pair) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 45rem) {
+    .yuejian-group :global(.portrait-grid),
+    .yuejian-group :global(.portrait-grid--pair) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .tradeoff-note {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+  }
+</style>
