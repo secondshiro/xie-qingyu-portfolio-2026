@@ -45,7 +45,7 @@ for (const width of [1440, 1010, 390]) {
     });
     if (width !== 1010) {
       await page.addStyleTag({ content: '.skip-link { display: none !important; }' });
-      await page.locator('#result').screenshot({
+      await page.locator('#flow').screenshot({
         path: `artifacts/screenshots/execution-query-result-${width}.png`,
       });
       await page.locator('#evidence').screenshot({

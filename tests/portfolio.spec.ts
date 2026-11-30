@@ -54,10 +54,14 @@ test('执行网案例展示人工接管、批量状态和三张导出表', async
     sections.map((section) => section.id),
   );
   expect(ids).toEqual([
-    'origin', 'breakage', 'decision', 'result', 'system', 'evidence',
+    'origin', 'split', 'flow', 'evidence',
   ]);
   await expect(page.locator('[data-evidence-kind="real-product-synthetic-data"]')).toHaveCount(5);
-  await expect(page.locator('#result')).toContainText('安全验证由人完成');
+  await expect(page.locator('#flow')).toContainText('安全验证由人完成');
+  await expect(page.locator('#split .eq-bridge__node')).toHaveCount(3);
+  for (const id of ['breakage', 'decision', 'result', 'system']) {
+    await expect(page.locator(`#${id}`)).toHaveCount(1);
+  }
   await expect(page.locator('#system')).toContainText('变化比较');
   await expect(page.locator('#system')).toContainText('本次未见');
   await expect(page.locator('#system')).toContainText('未完成');

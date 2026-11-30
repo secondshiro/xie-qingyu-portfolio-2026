@@ -8,94 +8,58 @@ import '../../styles/execution-query.css';
 
 const facts = [
   { label: '角色', value: '独立完成产品判断、交互设计与工具实现' },
-  { label: '交付', value: '本地查询工具、任务历史、Excel 导出与维护说明' },
-  { label: '阶段', value: '本地重构完成，已用两项合成任务试用' },
+  { label: '用途', value: '律师定期批量查询关联公司被执行记录并对比变化' },
+  { label: '架构', value: '本地控制台（FastAPI）与 Chrome 浏览器桥梁' },
+  { label: '交付', value: '本地查询工具、任务历史、三表 Excel 与维护说明' },
 ];
 
 const tocSections = [
-  { id: 'origin', label: '01 / 需求起点' },
-  { id: 'breakage', label: '02 / 网站变化' },
-  { id: 'decision', label: '03 / 方案取舍' },
-  { id: 'result', label: '04 / 查询过程' },
-  { id: 'system', label: '05 / 结果与交付' },
-  { id: 'evidence', label: '06 / 试用与维护' },
+  { id: 'origin', label: '00 / 起因与工具演进' },
+  { id: 'split', label: '01 / 网站变化与架构重划' },
+  { id: 'flow', label: '02 / 排队接续与三态结果' },
+  { id: 'evidence', label: '03 / 真实试用与维护边界' },
 ];
 ---
 
-<style is:global>
-  .responsibility-split strong {
-    font-size: 1rem;
-    font-weight: 500;
-  }
-  .product-pair {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1rem;
-    margin: 0 auto;
-  }
-  .product-pair figure {
-    margin: 0;
-  }
-  .product-pair .product-evidence__frame {
-    aspect-ratio: 16 / 9;
-  }
-  .product-pair .product-evidence__frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: contain;
-  }
-  .product-pair__label {
-    display: inline-block;
-    margin-bottom: .5rem;
-    color: var(--color-accent);
-    font-size: .72rem;
-    letter-spacing: .025em;
-  }
-  @media (max-width: 48rem) {
-    .product-pair {
-      grid-template-columns: 1fr;
-    }
-  }
-  .evidence-note {
-    margin: 0 0 2rem;
-    padding: .75rem 1rem;
-    border-left: 2px solid var(--color-accent);
-    background: var(--color-panel);
-    color: #8a2800;
-    font-size: .82rem;
-    line-height: 1.65;
-  }
-</style>
-
-<SiteLayout title="执行网查询助手｜谢擎宇" description="一批关联公司的名单交给本地控制台排队查询，安全验证由人在执行网完成，查询结果分三张工作表导出。" current="work">
+<SiteLayout
+  title="执行网查询助手｜谢擎宇"
+  description="面向律师的本地批量查询工具，在中国执行信息公开网上自动排队查询关联公司被执行记录、保存历史并对比前后变化，安全验证由人在官网完成，结果分三张工作表导出。"
+  current="work"
+>
   <main class="case-page execution-query-page" id="main" tabindex="-1">
     <CaseHero
-      eyebrow="工具实践 · 查询与结果整理"
+      eyebrow="工具实践 · 法律尽调批量查询助手"
       title="执行网查询助手"
       facts={facts}
     >
-      <Fragment slot="summary">律师需要定期重查同一批关联公司，确认有没有新增被执行案件。官网升级验证方式后，我把人工验证留在官网原页，用<strong>本地控制台</strong>安排名单排队、续查、变化比较和三表导出。</Fragment>
+      <Fragment slot="summary">律师定期复查同一批关联公司或个人的被执行记录。我设计并实现了<strong>本地控制台</strong>和 <strong>Chrome 浏览器桥梁</strong>，处理名单排队、续查、变化比较与三表导出。安全验证由使用者在官网完成，查询结果由律师复核。</Fragment>
     </CaseHero>
+
     <CaseToc title="执行网查询助手" sections={tocSections} />
 
-    <CaseSection id="origin" label="01 / 需求起点" title="一批关联公司要定期重查，工具得能排队并留下结果" intro="定期复查时，同一批名单要逐项重新查询，再进入详情核对案件信息。">
+    <CaseSection
+      id="origin"
+      label="00 / 起因与工具演进"
+      title="律师需要整批复查关联主体的被执行记录"
+      tone="stone"
+    >
+      <Fragment slot="intro">做法律尽调与合规复查时，律师需要隔一段时间就把同一批关联公司和自然人重新查一遍，确认有没有新增被执行记录，再点进详情核对案号和金额，并和上次的结果做对比。</Fragment>
+
       <div class="case-copy">
-        <p>旧版官网一次只查一家公司或个人。验证码加载慢、留给输入的时间短，填错后还要等报错。整批名单的等待时间集中在这些重复步骤上。</p>
-        <p><strong>V1 先跑通一次查询。V2 到 V4</strong> 再解决两件事，让名单按顺序查完，留下结果供下次比较。</p>
+        <p><strong>旧版官网一次只能查一家公司或个人</strong>。每项都要重新等待验证码、查看详情并整理结果，填错后还要等报错。</p>
+        <p><strong>V1</strong> 先跑通单次查询。后续版本加入<strong>名单排队</strong>和历史记录，让同一批对象留有可供复查的结果。</p>
       </div>
+
       <ol class="iteration-line" aria-label="工具四代演进">
-        <li><span>V1</span><div><strong>单次查询跑通</strong><p>每次查询一个名称，结果显示在输入框下方。</p></div></li>
-        <li><span>V2</span><div><strong>名单排队与历史</strong><p>左侧保留批量名单，右侧显示进度，同时保存本地历史。</p></div></li>
-        <li><span>V3</span><div><strong>状态颜色区分</strong><p>用颜色高亮新增与撤销记录，直接看前后变化。</p></div></li>
-        <li><span>V4</span><div><strong>详情与导出</strong><p>补上案件详情和截图，加入变化比较面板与 Excel 导出。</p></div></li>
+        <li><span>V1</span><div><strong>跑通单次查询</strong><p>输入一个名称查一次，结果直接列在输入框下方。</p></div></li>
+        <li><span>V2</span><div><strong>名单排队与历史</strong><p>左侧保留批量名单，右侧看进度，同时保存本地历史。</p></div></li>
+        <li><span>V3</span><div><strong>状态颜色区分</strong><p>用颜色标出新增和本次未见的记录。</p></div></li>
+        <li><span>V4</span><div><strong>详情与三表导出</strong><p>补上案件详情与截图，加入变化比较面板与 Excel 导出。</p></div></li>
       </ol>
-      <div class="case-copy">
-        <p>官网改版后，原本混在一起的取数和本地展示需要重新分工。</p>
-      </div>
-      <p class="evidence-note">以下为工具实际界面，公司名称、案号与金额均为固定合成数据。</p>
+
       <div class="product-pair" data-protected-media>
         <figure class="product-evidence" data-evidence-kind="real-product-synthetic-data">
-          <p class="product-pair__label">V1 · 旧工具</p>
+          <p class="product-pair__label">V1 · 早期的单次查询页</p>
           <div class="product-evidence__frame">
             <img
               src="/projects/execution-query/v1-interface-synthetic.webp"
@@ -107,163 +71,230 @@ const tocSections = [
           </div>
           <figcaption class="artifact-caption">
             <span>真实产品·合成数据</span>
-            旧版在输入框下方显示结果，一次查询一个名称。
+            旧版一次只查一个名称，结果紧贴输入框下方（名称、案号与金额均为固定合成数据）。
           </figcaption>
         </figure>
         <figure class="product-evidence" data-evidence-kind="real-product-synthetic-data">
-          <p class="product-pair__label">当前 · 本地控制台</p>
+          <p class="product-pair__label">当前 · 本地控制台与浏览器桥梁</p>
           <div class="product-evidence__frame">
             <img
               src="/projects/execution-query/console-synthetic.webp"
               width="1440"
               height="960"
-              alt="当前控制台界面，左右双区域布局，左侧批量名单，右侧任务进度与变化比较"
+              alt="当前控制台界面，左侧批量名单，右侧任务进度与浏览器桥梁状态"
               draggable="false"
             />
           </div>
           <figcaption class="artifact-caption">
             <span>真实产品·合成数据</span>
-            当前控制台左侧保留整批名单，右侧显示进度和变化比较。
+            重构后左栏放整批名单，右栏实时跟踪进度与变化，右上角标明浏览器桥梁连接状态。
           </figcaption>
         </figure>
       </div>
     </CaseSection>
 
-    <CaseSection id="breakage" label="02 / 网站变化" title="官网变了，原来的查询方式难以继续" tone="panel">
-      <Fragment slot="intro">官网将字符图片验证码改为<strong>滑块与文字点选</strong>后，提交查询前的验证和随后的结果读取都需要重新安排。</Fragment>
-      <div class="breakage-sequence">
-        <article>
-          <span>旧验证方式</span>
-          <h3>字符图片验证码</h3>
-          <p>识别静态图片字符，验证与查询绑定在单次请求中。</p>
-        </article>
-        <article>
-          <span>新验证方式</span>
-          <h3>随机滑块与文字点选</h3>
-          <p>官网会在不同验证题型间切换，使用者需要按当前页面的提示操作。</p>
-        </article>
-        <article>
-          <span>状态依赖</span>
-          <h3>后续操作要留在同一浏览器</h3>
-          <p>验证状态随当前浏览器访问保留，翻页和打开详情都沿用同一次访问。</p>
-        </article>
-      </div>
-      <div class="case-copy">
-        <p>我评估过本地识别与开源方案。它们难以稳定衔接验证和结果读取，继续维护会增加适配工作与风险。</p>
-        <p>因此，重构还要解决验证结束后怎样找回当前项，并继续原来的队列。</p>
-      </div>
-    </CaseSection>
-
-    <CaseSection id="decision" label="03 / 方案取舍" title="把人工验证留在官网，工具接着做重复工作">
-      <Fragment slot="intro">查询中途<strong>由使用者在官网完成验证</strong>。工具保留当前项和剩余队列，验证结束后继续原任务。</Fragment>
-      <div class="case-copy">
-        <ul class="case-points">
-          <li>真正重复的是录入名称、翻页、打开详情和摘录结果，工具负责这四步。<strong>第三方打码会带来费用、外部依赖与案件隐私风险</strong>。</li>
-          <li><strong>控制台是发起任务和查看进度的入口</strong>，浏览器扩展负责自动打开或复用查询页。名单与进度保留在控制台，浏览器负责接着读取官网结果。</li>
-        </ul>
-      </div>
-      <div class="responsibility-split">
-        <section class="responsibility-split__human">
-          <span>人</span>
-          <strong>完成安全验证</strong>
-          <p>使用者在执行网完成验证，工具随后接着查询。</p>
-        </section>
-        <section>
-          <span>工具</span>
-          <strong>批量接续与结果整理</strong>
-          <p>先整理名单并排队，再读取列表与详情。查询结果保存为任务历史，供变化比较和三表 Excel 导出。</p>
-        </section>
-      </div>
-    </CaseSection>
-
-    <CaseSection id="result" label="04 / 查询过程" title="提交名单后，只在需要验证时转到官网" intro="在控制台提交名单并查看进度。需要验证时，工具把官网页带到前台，验证后再接着查询。" tone="stone">
-      <ol class="handoff-flow" aria-label="查询助手工作流">
-        <li><span>01</span><strong>提交名单</strong><p>批量录入名单，工具去除空行和重复项。</p></li>
-        <li class="handoff-flow__human"><span>02</span><strong>完成验证</strong><p>安全验证由人完成，操作留在官网原页。</p></li>
-        <li><span>03</span><strong>接着查询</strong><p>验证完成后，工具在当前页面继续读取列表与详情。</p></li>
-        <li><span>04</span><strong>查看整批结果</strong><p>回到控制台查看结果分布与待重查项。</p></li>
-      </ol>
-    <figure
-      class="product-evidence"
-      data-evidence-kind="real-product-synthetic-data"
-      data-protected-media
+    <span class="eq-anchor" id="breakage" aria-hidden="true"></span>
+    <CaseSection
+      id="split"
+      label="01 / 网站变化与架构重划"
+      title="官网由人验证，控制台接续整批任务"
     >
-      <div class="product-evidence__frame">
-        <img
-          src="/projects/execution-query/verification-waiting-synthetic.webp"
-          width="1440"
-          height="1530"
-          alt="执行网查询助手控制台等待验证状态，橙色提示条显示请在执行网页面完成安全验证，任务进度停在 0/2"
-          draggable="false"
-        />
-      </div>
-      <figcaption class="artifact-caption">
-        <span>真实产品·合成数据</span>
-        等待验证时，橙色提示条说明需要去官网操作，当前任务和 0 / 2 进度仍保留。
-      </figcaption>
-    </figure>
-      <div class="case-copy">
-        <p>中途暂停可以继续当前任务，补查只处理未完成项，已取到的结果保留。同一批接续当前验证页面，换批需要重新验证。</p>
-      </div>
-    </CaseSection>
+      <Fragment slot="intro">官网改用<strong>滑块与文字点选</strong>后，我把人工验证保留在官网页面，由控制台和浏览器桥梁接续批量查询。</Fragment>
 
-    <CaseSection id="system" label="05 / 结果与交付" title="没查到记录，和没查完，要分开告诉使用者" intro="查询结果分三种。官网明确返回空结果才记为无记录，超时、断连或验证失败都记为未完成。">
-      <div class="result-ledger" aria-label="查询结果的三种语义">
-        <div><span class="result-ledger__dot result-ledger__dot--done"></span><strong>有记录</strong><p>可以查看取得的案件列表与详情。</p></div>
-        <div><span class="result-ledger__dot result-ledger__dot--empty"></span><strong>无记录</strong><p>查询完成，官网明确返回空结果。</p></div>
-        <div><span class="result-ledger__dot result-ledger__dot--failed"></span><strong>未完成</strong><p>超时、断连或未过验证，单独归类待重查。</p></div>
-      </div>
       <div class="case-copy">
-        <p><strong>变化比较只使用成功查询的记录</strong>，区分首次、新增、存续和本次未见。未完成项留待重查。本次未见只说明这次结果没出现上次的记录，案件有无变化仍要复核。</p>
-        <p>Excel 固定导出<strong>查询汇总、案件明细、未完成</strong>三张表，可通过表头筛选。汇总查看每个对象的结论，明细逐条核对，未完成表用于安排补查。</p>
+        <p>试用中，使用者在同一页面完成<strong>一次人工验证</strong>后，工具继续处理余下的查询。三处界面分别负责任务安排、查询接续和人工验证。</p>
       </div>
-      <figure
-        class="product-evidence"
-        data-evidence-kind="real-product-synthetic-data"
-        data-protected-media
-      >
-        <div class="product-evidence__frame">
-          <img
-            src="/projects/execution-query/export-synthetic.webp"
-            width="1440"
-            height="650"
-            alt="执行网查询助手导出的 Excel，展示查询汇总、案件明细和未完成三张工作表"
-            draggable="false"
-          />
+
+      <div class="eq-bridge" aria-label="本地控制台、浏览器桥梁与执行网官网的协作架构">
+        <article class="eq-bridge__node">
+          <h3>本地控制台</h3>
+          <p>运行在本机的管理台，负责批量粘贴去重、任务队列调度、本地 SQLite 历史、变化比较与三表 Excel 导出。</p>
+          <div class="eq-bridge__tags">
+            <span>名单排队</span>
+            <span>历史快照</span>
+            <span>本地历史</span>
+          </div>
+        </article>
+
+        <div class="eq-bridge__link" aria-hidden="true">
+          <span>下发任务</span>
+          <i>⇄</i>
+          <span>回传进度</span>
         </div>
-        <figcaption class="artifact-caption">
-          <span>真实产品·合成数据</span>
-          Excel 分为查询汇总、案件明细和未完成三张工作表，供分别查看与筛选。
-        </figcaption>
-      </figure>
+
+        <article class="eq-bridge__node eq-bridge__node--bridge">
+          <h3>Chrome 浏览器桥梁</h3>
+          <p>扩展自动打开或复用查询页，在验证完成后接续查询，将结果返回本地控制台。</p>
+          <div class="eq-bridge__tags">
+            <span>自动开页</span>
+            <span>验证后接续</span>
+          </div>
+        </article>
+
+        <div class="eq-bridge__link" aria-hidden="true">
+          <span>需要验证切前台</span>
+          <i>⇄</i>
+          <span>读取列表详情</span>
+        </div>
+
+        <article class="eq-bridge__node eq-bridge__node--human">
+          <h3>执行网官网原页</h3>
+          <p>安全验证由人完成。只在官网弹出滑块或文字点选时把页面切到前台，验证通过后浏览器负责接着读取官网结果。</p>
+        </article>
+      </div>
+
+      <div class="tradeoff-note eq-anchor" id="decision">
+        <div class="tradeoff-note__meta">
+          <span class="tradeoff-note__tag">设计取舍</span>
+          <h3>从控制台开始整批查询</h3>
+        </div>
+        <p>早期的扩展侧栏要先打开官网。我把批量名单、进度和历史集中在<strong>本地控制台</strong>。使用者从这里提交名单，遇到安全验证时，再按提示进入官网。</p>
+      </div>
     </CaseSection>
 
-    <CaseSection id="evidence" label="06 / 试用与维护" title="从提交名单到导出，实际走了一遍" intro="2026 年 9 月 12 日，我用两项合成任务在真实浏览器中检查从提交名单到导出的流程。" tone="stone">
-      <div class="case-copy" data-field-trial>
-        <p>使用者通过文字点选完成一次人工验证。第一项取回案件列表和 1 / 1 详情，第二项沿用当前页面确认无记录。最终 <strong>2 / 2 项完成、0 项失败，导出的三张表通过结构、公式与显示检查。</strong></p>
-        <p>这次试用覆盖两项任务。官网改动页面或验证流程后，需要复查这条流程。</p>
-      </div>
-    <figure
-      class="product-evidence"
-      data-evidence-kind="real-product-synthetic-data"
-      data-protected-media
+    <CaseSection
+      id="flow"
+      label="02 / 排队接续与三态结果"
+      title="队列可接续，未完成的查询单独记录"
+      tone="stone"
     >
-      <div class="product-evidence__frame">
-        <img
-          src="/projects/execution-query/trial-completion-synthetic.webp"
-          width="1440"
-          height="1728"
-          alt="执行网查询助手控制台完成状态，显示 2/2 项完成、1 项有记录、1 项无记录，以及与上次查询的变化比较"
-          draggable="false"
-        />
+      <Fragment slot="intro">复查时需要知道哪些主体查过、哪些还要补查。工具保留队列进度，并将未完成的查询单列。</Fragment>
+
+      <div class="eq-group">
+        <div class="eq-group__head">
+          <span class="eq-group__kicker">其一 · 等待验证与断点续查</span>
+          <h3>等待人工验证，完成后接续查询</h3>
+          <p>提交名单后工具先去除空行与重复项。官网要求验证时，控制台保留当前队列，并提示使用者前往官网。</p>
+        </div>
+
+        <ol class="handoff-flow eq-anchor" id="result" aria-label="查询助手工作流">
+          <li><span>01</span><strong>提交名单</strong><p>在控制台批量贴入名称，自动去重后进入队列。</p></li>
+          <li class="handoff-flow__human"><span>02</span><strong>切到官网验证</strong><p>安全验证由人完成，操作留在官网原页。</p></li>
+          <li><span>03</span><strong>同页接着查</strong><p>验证一过，浏览器负责接着读取官网结果与详情。</p></li>
+          <li><span>04</span><strong>回台看结果</strong><p>控制台更新进度分布，未完成项可单独续查。</p></li>
+        </ol>
+
+        <div class="eq-split-media">
+          <div class="eq-split-media__notes">
+            <div class="eq-note-card">
+              <span>等待态交互</span>
+              <h4>进度停在 0 / 2，橙色提示条直达官网</h4>
+              <p>等待验证时，橙色提示条提供「前往验证」入口。控制台保留名单和进度，验证通过后继续当前查询。</p>
+            </div>
+            <div class="eq-note-card">
+              <span>暂停与补查边界</span>
+              <h4>暂停后可以补查未完成项</h4>
+              <p>恢复任务时可续查未完成项，已查到的结果仍可查看。</p>
+            </div>
+          </div>
+          <figure
+            class="product-evidence"
+            data-evidence-kind="real-product-synthetic-data"
+            data-protected-media
+          >
+            <div class="product-evidence__frame">
+              <img
+                src="/projects/execution-query/verification-waiting-synthetic.webp"
+                width="1440"
+                height="1530"
+                alt="执行网查询助手控制台等待验证状态，橙色提示条显示请在执行网页面完成安全验证，任务进度停在 0/2"
+                draggable="false"
+              />
+            </div>
+            <figcaption class="artifact-caption">
+              <span>真实产品·合成数据</span>
+              等待验证时，橙色提示条引导去官网操作，当前任务和 0 / 2 进度原地保留。
+            </figcaption>
+          </figure>
+        </div>
       </div>
-      <figcaption class="artifact-caption">
-        <span>真实产品·合成数据</span>
-        完成状态显示 2 / 2 项完成、0 项失败，一项有记录、一项无记录，旁边保留变化比较。
-      </figcaption>
-    </figure>
-      <div class="case-copy">
-        <p>交付本地控制台、任务历史、Excel 导出及维护说明。说明列出超时、断连和官网改版时的检查位置，以及如何复核任务恢复。</p>
+
+      <div class="eq-group eq-anchor" id="system">
+        <div class="eq-group__head">
+          <span class="eq-group__kicker">其二 · 三态语义、变化比较与三表导出</span>
+          <h3>查询结果分为有记录、无记录和未完成</h3>
+          <p>控制台与导出的 <strong>Excel</strong> 严格区分三种结果语义，只有官网明确返回空结果才记为<strong>无记录</strong>，超时、断连或未过验证一律归入<strong>未完成</strong>。</p>
+        </div>
+
+        <div class="result-ledger" aria-label="查询结果的三种语义">
+          <div><span class="result-ledger__dot result-ledger__dot--done"></span><strong>有记录</strong><p>已抓取案件列表与详情字段，直接进入汇总与明细。</p></div>
+          <div><span class="result-ledger__dot result-ledger__dot--empty"></span><strong>无记录</strong><p>查询请求走通，且官网明确返回空结果。</p></div>
+          <div><span class="result-ledger__dot result-ledger__dot--failed"></span><strong>未完成</strong><p>超时、断连、验证失效或页面变化，单列等待补查。</p></div>
+        </div>
+
+        <figure
+          class="product-evidence"
+          data-evidence-kind="real-product-synthetic-data"
+          data-protected-media
+        >
+          <div class="product-evidence__frame eq-frame--transparent">
+            <img
+              src="/projects/execution-query/export-synthetic.webp"
+              width="1440"
+              height="650"
+              alt="执行网查询助手导出的 Excel，展示查询汇总、案件明细和未完成三张工作表"
+              draggable="false"
+            />
+          </div>
+          <figcaption class="artifact-caption">
+            <span>真实产品·合成数据</span>
+            导出的 Excel 固定分成查询汇总、案件明细和未完成三张工作表，表头带筛选且中和潜在公式字符。
+          </figcaption>
+        </figure>
+
+        <div class="tradeoff-note">
+          <div class="tradeoff-note__meta">
+            <span class="tradeoff-note__tag">设计取舍</span>
+            <h3>仅比较成功的查询快照</h3>
+          </div>
+          <p>变化比较标出首次、新增、存续和<strong>本次未见</strong>。「本次未见」表示本次成功查询未返回上次的记录，案件状态仍需人工复核。</p>
+        </div>
+      </div>
+    </CaseSection>
+
+    <CaseSection
+      id="evidence"
+      label="03 / 真实试用与维护边界"
+      title="在真实浏览器里走完两项合成任务，并写明维护边界"
+    >
+      <Fragment slot="intro">2026 年 9 月 12 日，我用<strong>两项合成任务</strong>在<strong>真实浏览器中检查</strong>了从贴入名单到导出三表 Excel 的完整链路。</Fragment>
+
+      <div class="eq-split-media">
+        <div class="eq-split-media__notes" data-field-trial>
+          <div class="eq-note-card">
+            <span>真实验收 · 2026 年 9 月 12 日</span>
+            <h4>2 / 2 项完成、0 项失败</h4>
+            <p>使用者通过文字点选完成<strong>一次人工验证</strong>。第一项顺利取回案件列表与 1 / 1 详情，第二项沿用同一页面会话确认无记录；导出的三张 Excel 工作表全部通过结构、公式与视觉检查。</p>
+          </div>
+          <div class="eq-note-card">
+            <span>隐私边界与适用范围</span>
+            <h4>试用与维护范围</h4>
+            <ul class="case-points">
+              <li><strong>试用局限</strong> 这次试用覆盖两项任务，主体名称、案号与金额均为合成数据。官网变化后需重新核对页面适配。</li>
+              <li><strong>隐私守则</strong> 查询历史保存在本机。公开截图使用合成数据。</li>
+              <li><strong>完整交付</strong> 交付本地控制台、任务历史、Excel 三表导出与维护说明，列出超时、断连与官网改版时的检查位置。</li>
+            </ul>
+          </div>
+        </div>
+        <figure
+          class="product-evidence"
+          data-evidence-kind="real-product-synthetic-data"
+          data-protected-media
+        >
+          <div class="product-evidence__frame">
+            <img
+              src="/projects/execution-query/trial-completion-synthetic.webp"
+              width="1440"
+              height="1728"
+              alt="执行网查询助手控制台完成状态，显示 2/2 项完成、1 项有记录、1 项无记录，以及与上次查询的变化比较"
+              draggable="false"
+            />
+          </div>
+          <figcaption class="artifact-caption">
+            <span>真实产品·合成数据</span>
+            完成状态显示 2 / 2 项完成、0 项失败，一项有记录、一项无记录，右侧保留变化比较。
+          </figcaption>
+        </figure>
       </div>
     </CaseSection>
 
@@ -275,3 +306,330 @@ const tocSections = [
     </section>
   </main>
 </SiteLayout>
+
+<style is:global>
+  .execution-query-page .eq-anchor {
+    scroll-margin-top: 3rem;
+  }
+
+  .execution-query-page span.eq-anchor {
+    display: block;
+  }
+
+  .execution-query-page .product-pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 0 auto;
+  }
+
+  .execution-query-page .product-pair figure {
+    margin: 0;
+  }
+
+  .execution-query-page .product-pair .product-evidence__frame {
+    aspect-ratio: 3 / 2;
+    background: transparent;
+  }
+
+  .execution-query-page .product-pair .product-evidence__frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .execution-query-page .product-pair__label {
+    display: inline-block;
+    margin-bottom: 0.5rem;
+    color: var(--color-accent);
+    font-size: 0.72rem;
+    letter-spacing: 0.025em;
+  }
+
+  /* 三端协作架构图 */
+  .execution-query-page .eq-bridge {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0.85rem;
+  }
+
+  .execution-query-page .eq-bridge__node {
+    display: grid;
+    align-content: start;
+    gap: 0.65rem;
+    padding: 1.35rem 1.25rem;
+    border-radius: var(--radius-media);
+    border: 1px solid var(--color-line);
+    background: var(--color-panel);
+  }
+
+  .execution-query-page .eq-bridge__node--bridge {
+    background: var(--color-paper);
+  }
+
+  .execution-query-page .eq-bridge__node--human {
+    border-color: var(--color-ink);
+    background: var(--color-ink);
+    color: var(--color-paper);
+  }
+
+  .execution-query-page .eq-bridge__node h3 {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .execution-query-page .eq-bridge__node p {
+    color: var(--color-muted);
+    font-size: 0.84rem;
+    line-height: 1.65;
+  }
+
+  .execution-query-page .eq-bridge__node--human p {
+    color: rgb(247 247 244 / 74%);
+  }
+
+  .execution-query-page .eq-bridge__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-top: 0.25rem;
+  }
+
+  .execution-query-page .eq-bridge__tags span {
+    padding: 0.18rem 0.5rem;
+    border-radius: var(--radius-control);
+    background: rgb(255 255 255 / 72%);
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+
+  .execution-query-page .eq-bridge__node--human .eq-bridge__tags span {
+    background: rgb(247 247 244 / 12%);
+    border-color: rgb(247 247 244 / 18%);
+    color: var(--color-paper);
+  }
+
+  .execution-query-page .eq-bridge__link {
+    display: grid;
+    place-items: center;
+    align-content: center;
+    gap: 0.25rem;
+    text-align: center;
+    padding-inline: 0.15rem;
+  }
+
+  .execution-query-page .eq-bridge__link span {
+    color: var(--color-muted);
+    font-size: 0.68rem;
+    line-height: 1.3;
+    max-width: 4.5rem;
+  }
+
+  .execution-query-page .eq-bridge__link i {
+    color: var(--color-accent);
+    font-style: normal;
+    font-size: 1.15rem;
+  }
+
+  .execution-query-page .eq-frame--transparent {
+    background: transparent;
+  }
+
+  .execution-query-page .eq-split-media {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: clamp(1.5rem, 3.5vw, 2.5rem);
+  }
+
+  .execution-query-page .eq-split-media__notes {
+    display: grid;
+    gap: 1.25rem;
+  }
+
+  .execution-query-page .eq-note-card {
+    display: grid;
+    gap: 0.6rem;
+    padding: clamp(1.25rem, 2.5vw, 1.75rem);
+    border-radius: var(--radius-media);
+    background: rgb(255 255 255 / 62%);
+  }
+
+  .execution-query-page .case-section:not(.case-section--stone):not(.case-section--panel) .eq-note-card {
+    background: var(--color-panel);
+  }
+
+  .execution-query-page .eq-note-card span {
+    color: var(--color-accent);
+    font-size: 0.72rem;
+    letter-spacing: 0.025em;
+  }
+
+  .execution-query-page .eq-note-card h4 {
+    color: var(--color-ink);
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .execution-query-page .eq-note-card p,
+  .execution-query-page .eq-note-card li {
+    color: var(--color-muted);
+    font-size: 0.88rem;
+    line-height: 1.7;
+  }
+
+  .execution-query-page .eq-note-card p strong,
+  .execution-query-page .eq-note-card li strong {
+    color: var(--color-emphasis, var(--color-ink));
+    font-weight: 500;
+  }
+
+  .execution-query-page .eq-group {
+    display: grid;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+
+  .execution-query-page .eq-group + .eq-group {
+    margin-top: clamp(2rem, 4vw, 3.25rem);
+    padding-top: clamp(2.5rem, 5vw, 3.75rem);
+    border-top: 1px solid var(--color-line);
+  }
+
+  .execution-query-page .eq-group__head {
+    display: grid;
+    gap: 0.75rem;
+    max-width: 46rem;
+  }
+
+  .execution-query-page .eq-group__kicker {
+    display: inline-flex;
+    width: max-content;
+    align-items: center;
+    padding: 0.2rem 0.6rem;
+    border-radius: var(--radius-control);
+    background: var(--color-paper);
+    border: 1px solid var(--color-line);
+    color: var(--color-muted);
+    font-size: 0.72rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  .execution-query-page .eq-group__head h3 {
+    font-size: 1.25rem;
+    font-weight: 400;
+    letter-spacing: -0.0125em;
+    line-height: 1.35;
+    color: var(--color-ink);
+  }
+
+  .execution-query-page .eq-group__head p {
+    color: var(--color-muted);
+    font-size: 0.98rem;
+    line-height: 1.75;
+  }
+
+  .execution-query-page .eq-group__head p strong {
+    color: var(--color-emphasis, var(--color-ink));
+    font-weight: 500;
+  }
+
+  /* 全站统一的深墨色双栏抉择块 */
+  .execution-query-page .tradeoff-note {
+    display: grid;
+    grid-template-columns: minmax(10rem, 13.5rem) minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1rem, 3vw, 2.5rem);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-radius: var(--radius-media);
+    background: var(--color-ink);
+    color: var(--color-paper);
+    box-shadow: var(--shadow-fold);
+  }
+
+  .execution-query-page .tradeoff-note__meta {
+    display: grid;
+    gap: 0.5rem;
+  }
+
+  .execution-query-page .tradeoff-note__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    color: #ff6b27;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .execution-query-page .tradeoff-note__tag::before {
+    content: '';
+    width: 0.4rem;
+    height: 0.4rem;
+    border-radius: 50%;
+    background: #ff6b27;
+  }
+
+  .execution-query-page .tradeoff-note__meta h3 {
+    color: var(--color-paper);
+    font-size: 1.125rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+  }
+
+  .execution-query-page .tradeoff-note p {
+    color: rgb(247 247 244 / 82%);
+    font-size: 1.02rem;
+    line-height: 1.75;
+  }
+
+  .execution-query-page .tradeoff-note strong {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  @media (max-width: 63.125rem) {
+    .execution-query-page .eq-bridge {
+      grid-template-columns: 1fr;
+    }
+
+    .execution-query-page .eq-bridge__link {
+      grid-auto-flow: column;
+      justify-content: center;
+      padding-block: 0.15rem;
+    }
+
+    .execution-query-page .eq-bridge__link span {
+      max-width: none;
+    }
+
+    .execution-query-page .eq-bridge__link i {
+      transform: rotate(90deg);
+    }
+  }
+
+  @media (max-width: 55rem) {
+    .execution-query-page .eq-split-media {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .execution-query-page .product-pair {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 45rem) {
+    .execution-query-page .tradeoff-note {
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+  }
+</style>

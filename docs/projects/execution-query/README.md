@@ -19,7 +19,7 @@
 
 1. [专项交接](next-turn-handoff.md) 说明当前实现、现场验收与维护边界。
 2. [工具使用说明](../../../execution-query-tool/README.md) 提供本地启动与操作步骤；工具不参与 Astro 构建。
-3. [作品集证据简报](portfolio-evidence-brief.md) 对应当前六章页面与公开事实。
+3. [作品集证据简报](portfolio-evidence-brief.md) 对应当前四章页面与公开事实。
 4. [决策记录](decision-record.md) 解释人工验证与控制台入口的选择。
 5. [旧项目盘点](source-inventory.md) 保存版本演进和证据来源。
 

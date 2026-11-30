@@ -204,6 +204,10 @@ GIS 案例依次呈现整幢矩阵、总图入口和测绘核对，每节用深�
 
 可操作原型和上手录像放在首节。结构、视觉与动效在同一章节内使用三组暖白次级标签。桌面截图按三列、专题录像按四列排布，55rem 以下改为两列，45rem 以下改为单列。两张视觉规范纵向展开。媒体路径和验收见 [粤见案例维护](docs/guides/yuejian-case.md)。
 
+### 执行网查询助手案例证据
+
+控制台、浏览器桥梁与官网使用横排协作图，1010px 以下改为纵排。V1 与控制台用 3:2 透明底对照框，等待和完成长截图与说明分列，55rem 以下单列。每张截图标明合成数据。证据与验收见 [执行网案例证据简报](docs/projects/execution-query/portfolio-evidence-brief.md)。
+
 ### 首页唱机与封套
 
 首页独立加载 `src/styles/home-turntable.css` 与 `src/scripts/turntable.js`；复古唱机由 `src/components/RetroTurntable.astro`、`src/lib/retro-turntable.ts` 和 `src/styles/retro-turntable.css` 维护。1400px 及以上唱机操作外框为 640×320px，较窄桌面为 560×280px，物件以统一轻透视呈现。1200px 起，唱机位于首页介绍右侧并垂直居中，开盖角度收至 25° 以避开页眉。下方封套架占整行，576px 以上六张横排，封面最大约 151px。576px 及以下保持两列（每列最大 140px），封面宽为列宽的 84%。提示下方留 44px。作品介绍与封套在宽屏间隔 40px，1200px 以下间隔 48px。案例从封套进入。
